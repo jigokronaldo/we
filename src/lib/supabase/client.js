@@ -1,12 +1,18 @@
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 
-export function createClient() {
-  return createSupabaseClient(
+const firstFilledEnv = (...values) => values.find((value) => value && value.trim() !== "")
+
+const supabaseUrl = firstFilledEnv(
+    import.meta.env.VITE_SUPABASE_URL,
     import.meta.env.VITE_SUPERBASE_URL,
+)
+const supabaseKey = firstFilledEnv(
+    import.meta.env.VITE_SUPABASE_ANON_KEY,
+    import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
     import.meta.env.VITE_SUPERBASE_PUBLISHABLE_KEY,
-  );
+)
+
+export function createClient() {
+  return createSupabaseClient(supabaseUrl, supabaseKey);
 }
-export const supabase = createSupabaseClient(
-    import.meta.env.VITE_SUPERBASE_URL,
-    import.meta.env.VITE_SUPERBASE_PUBLISHABLE_KEY
-);
+export const supabase = createClient();

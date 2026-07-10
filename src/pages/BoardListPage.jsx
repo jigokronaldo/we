@@ -6,17 +6,17 @@ const BoardListPage = ({boards, onDelete}) => {
 
     return (
         <div className={"flex w-full flex-col gap-6"}>
-            <section className={"flex flex-col justify-between gap-5 rounded-lg border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-end"}>
+            <section className={"flex flex-col justify-between gap-5 rounded-lg border border-amber-200 bg-amber-50 p-6 shadow-sm sm:flex-row sm:items-end"}>
                 <div>
-                    <span className={"text-sm font-semibold text-teal-600"}>GBSW Board</span>
-                    <h1 className={"mt-2 text-3xl font-bold text-slate-950"}>게시글 목록</h1>
-                    <p className={"mt-2 text-sm text-slate-500"}>
+                    <span className={"text-sm font-semibold text-amber-500"}>GBSW Board</span>
+                    <h1 className={"mt-2 text-3xl font-bold text-amber-950"}>게시글 목록</h1>
+                    <p className={"mt-2 text-sm text-amber-700"}>
                         React 컴포넌트와 상태 관리를 연습하는 미니 게시판입니다.
                     </p>
                 </div>
                 <button
                     onClick={() => navigate("/boards/new")}
-                    className={"h-11 rounded-md bg-slate-950 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700"}
+                    className={"h-11 rounded-md bg-amber-950 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-600"}
                 >
                     글 작성
                 </button>
@@ -24,7 +24,7 @@ const BoardListPage = ({boards, onDelete}) => {
 
             <div className={"grid gap-4"}>
                 {boards.length === 0 && (
-                    <div className={"rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500"}>
+                    <div className={"rounded-lg border border-dashed border-amber-300 bg-amber-50 p-10 text-center text-amber-700"}>
                         아직 게시글이 없습니다.
                     </div>
                 )}
